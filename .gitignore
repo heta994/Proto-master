@@ -1,0 +1,35 @@
+# SQLite Database (should be created on server)
+*.sqlite
+*.sqlite3
+*.db
+
+# Uploads directory (user-generated content)
+uploads/images/*
+uploads/pdfs/*
+!uploads/images/index.php
+!uploads/pdfs/index.php
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+error_log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Environment files (if any)
+.env
+.env.local
+

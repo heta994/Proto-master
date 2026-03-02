@@ -1,0 +1,159 @@
+═══════════════════════════════════════════════════════════════
+  TINKERPROTO - INSTALLATION GUIDE
+  Complete Arduino & Electronics Learning Platform
+═══════════════════════════════════════════════════════════════
+
+📋 PREREQUISITES
+-----------------
+✓ XAMPP (Apache + PHP 7.4+) - MySQL NOT required!
+✓ Web Browser (Chrome, Firefox, Edge)
+✓ Text Editor (optional, for customization)
+
+
+🚀 STEP-BY-STEP INSTALLATION
+-----------------------------
+
+STEP 1: CREATE SQLITE DATABASE
+-------------------------------
+1. Open Command Prompt/Terminal
+2. Navigate to project directory:
+   cd C:\xampp\htdocs\Proto
+3. Run the setup script:
+   php setup_sqlite.php
+4. Wait for success message - database file will be created automatically!
+
+That's it! No MySQL server needed. SQLite is file-based and much easier.
+
+
+STEP 2: VERIFY INSTALLATION
+----------------------------
+Run the verification script:
+  php verify_db.php
+
+✓ Check if database file "tinkerproto_db.sqlite" exists
+✓ Check if tables exist:
+  - projects (6 sample projects)
+  - tinkerproto_kit (35 components)
+  - community_projects (3 samples)
+  - admins (1 admin user)
+
+
+STEP 3: ACCESS THE WEBSITE
+---------------------------
+
+PUBLIC WEBSITE:
+  URL: http://localhost/proto/
+  
+  Pages:
+  - Homepage: http://localhost/proto/index.php
+  - Projects: http://localhost/proto/projects.php
+  - Learn: http://localhost/proto/learn.php
+  - Community: http://localhost/proto/community.php
+  - Buy Kit: http://localhost/proto/buy.php
+  - Contact: http://localhost/proto/contact.php
+  - About: http://localhost/proto/about.php
+
+ADMIN PANEL:
+  URL: http://localhost/proto/admin/
+  
+  Default Credentials:
+  Username: admin
+  Password: proto123
+  
+  ⚠️ CHANGE PASSWORD AFTER FIRST LOGIN!
+
+
+STEP 4: TEST FUNCTIONALITY
+---------------------------
+1. Browse projects with filters
+2. View individual project details
+3. Submit a community project
+4. Login to admin panel
+5. Add a new project via admin
+6. Upload images (test with any JPG/PNG)
+
+
+🔧 CONFIGURATION (Optional)
+----------------------------
+
+Database Settings:
+  File: includes/db.php
+  SQLite database path is already configured - no changes needed!
+  Database file: tinkerproto_db.sqlite (in project root)
+
+Upload Limits:
+  File: .htaccess
+  Current: 10MB per file
+  Modify: upload_max_filesize and post_max_size
+
+Admin Password:
+  1. Generate new password hash:
+     <?php echo password_hash('your_new_password', PASSWORD_DEFAULT); ?>
+  2. Update in database:
+     UPDATE admins SET password = 'new_hash' WHERE username = 'admin';
+
+
+⚠️ TROUBLESHOOTING
+-------------------
+
+Problem: Can't access website
+Solution: 
+  - Ensure Apache is running in XAMPP
+  - Check URL is correct: http://localhost/proto/
+  - Clear browser cache
+
+Problem: Database connection error
+Solution:
+  - Run: php setup_sqlite.php (to create database)
+  - Check if tinkerproto_db.sqlite file exists
+  - Verify file permissions (should be writable)
+
+Problem: Images not uploading
+Solution:
+  - Check uploads/images/ folder exists
+  - Verify folder is writable (permissions)
+  - Check file size (max 10MB)
+
+Problem: Admin login not working
+Solution:
+  - Use credentials: admin / proto123
+  - Check admins table exists in database
+  - Clear browser cookies/cache
+
+
+📦 FOLDER PERMISSIONS
+----------------------
+Ensure these folders are writable:
+
+Windows (XAMPP):
+  uploads/
+  uploads/images/
+  uploads/pdfs/
+
+Linux/Mac:
+  chmod 755 uploads/
+  chmod 755 uploads/images/
+  chmod 755 uploads/pdfs/
+
+
+🎯 NEXT STEPS
+--------------
+1. ✓ Import database
+2. ✓ Access website at http://localhost/proto/
+3. ✓ Login to admin panel
+4. ✓ Change admin password
+5. ✓ Add your own projects
+6. ✓ Customize content as needed
+
+
+📞 NEED HELP?
+--------------
+Email: info@tinkering.in
+WhatsApp: +91 98765 43210
+Telegram: @tinkerproto
+
+
+═══════════════════════════════════════════════════════════════
+  Installation Complete! Happy Building! 🚀
+═══════════════════════════════════════════════════════════════
+
